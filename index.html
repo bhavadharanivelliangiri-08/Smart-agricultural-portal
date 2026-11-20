@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Farm | Agriculture Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">🌱 SMART FARM</div>
+
+       
+<nav>
+    <a href="#home" data-en="Home" data-ta="முகப்பு">Home</a>
+
+    <a href="#recommend" data-en="Crop Guide" data-ta="பயிர் வழிகாட்டி">Crop Guide</a>
+    <a href="#weather">Weather</a>
+    <a href="#disease">Crop Diseases</a>
+    <a href="#about" data-en="About" data-ta="எங்களைப் பற்றி">About</a>
+    
+    <button id="languageBtn" onclick="toggleLanguage()">
+        தமிழ்
+    </button>
+</nav>
+
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">SMART AGRICULTURE PORTAL</p>
+
+            <h1>Grow Better.<br>Farm Smarter.</h1>
+
+            <p>
+                Helping farmers make informed farming decisions
+                through useful agricultural information.
+            </p>
+
+            <a href="#recommend" class="main-btn">
+            
+<!-- WEATHER DASHBOARD -->
+
+<section class="weather-section" id="weather">
+
+    <h2>Weather Information Dashboard</h2>
+    <button id="weatherLanguageBtn" type="button">
+    தமிழ்
+</button>
+
+    <p class="weather-description">
+        Check local weather conditions and plan
+        your farming activities.
+    </p>
+
+    <!-- Location Search -->
+    <form id="weatherForm" class="weather-search">
+
+        <input
+            type="text"
+            id="cityInput"
+            placeholder="Enter city or district name"
+            required
+        >
+
+        <button type="submit" id="weatherSearchBtn">
+            Search Weather
+        </button>
+
+    </form>
+
+    <p id="weatherStatus" role="status" aria-live="polite"></p>
+
+    <!-- Current Weather -->
+    <div id="weatherDisplay" class="weather-display" hidden>
+
+        <div class="current-weather">
+
+            <div>
+                <p id="weatherLocation" class="location-name"></p>
+
+                <h3 id="temperature">--°C</h3>
+
+                <p id="weatherDescription">--</p>
+            </div>
+
+            <div id="weatherIcon" class="weather-icon">
+                🌤️
+            </div>
+
+        </div>
+
+        <!-- Weather Details -->
+        <div class="weather-details">
+
+            <div class="weather-card">
+                <span>💧</span>
+                <h3 id="humidity">--%</h3>
+                <p>Humidity</p>
+            </div>
+
+            <div class="weather-card">
+                <span>🌬️</span>
+                <h3 id="wind">-- km/h</h3>
+                <p>Wind Speed</p>
+            </div>
+
+            <div class="weather-card">
+                <span>🌧️</span>
+                <h3 id="rainfall">-- mm</h3>
+                <p>Current Rain</p>
+            </div>
+
+            <div class="weather-card">
+                <span>🌡️</span>
+                <h3 id="feelsLike">--°C</h3>
+                <p>Feels Like</p>
+            </div>
+
+        </div>
+
+        <!-- Five Day Forecast -->
+        <div class="forecast-section">
+
+            <h3>5-Day Weather Forecast</h3>
+
+            <div id="forecastContainer" class="forecast-container">
+            </div>
+
+        </div>
+
+        <!-- Farming Advice -->
+        <div class="farming-advice">
+
+            <h3>🌱 Farming Weather Advisory</h3>
+
+            <p id="farmingTip">
+                Weather-based farming guidance will appear here.
+            </p>
+
+        </div>
+
+        <p id="weatherUpdated" class="weather-updated"></p>
+
+    </div>
+
+    <p class="weather-credit">
+        Weather data provided by
+        <a href="https://open-meteo.com/"
+           target="_blank"
+           rel="noopener">
+            Open-Meteo
+        </a>
+    </p>
+
+</section>
+    <!-- WEATHER DASHBOARD -->
+
+<section class="weather-section" id="weather">
+
+    <h2>Weather Information Dashboard</h2>
+
+    <p class="weather-description">
+        Check local weather conditions and plan
+        your farming activities.
+    </p>
+
+    <!-- City Search -->
+    <form id="weatherForm" class="weather-search">
+
+        <input
+            type="text"
+            id="cityInput"
+            placeholder="Enter city or district name"
+            required
+        >
+
+        <button type="submit" id="weatherSearchBtn">
+            Search Weather
+        </button>
+
+    </form>
+
+    <p id="weatherStatus" role="status" aria-live="polite"></p>
+
+    <!-- Weather Results -->
+    <div id="weatherDisplay" class="weather-display" hidden>
+
+        <div class="current-weather">
+
+            <div>
+                <p id="weatherLocation" class="location-name"></p>
+                <h3 id="temperature">--°C</h3>
+                <p id="weatherDescription">--</p>
+            </div>
+
+            <div id="weatherIcon" class="weather-icon">🌤️</div>
+
+        </div>
+
+        <!-- Weather Details -->
+        <div class="weather-details">
+
+            <div class="weather-card">
+                <span>💧</span>
+                <h3 id="humidity">--%</h3>
+                <p>Humidity</p>
+            </div>
+
+            <div class="weather-card">
+                <span>🌬️</span>
+                <h3 id="wind">-- km/h</h3>
+                <p>Wind Speed</p>
+            </div>
+
+            <div class="weather-card">
+                <span>🌧️</span>
+                <h3 id="rainfall">-- mm</h3>
+                <p>Current Rain</p>
+            </div>
+
+            <div class="weather-card">
+                <span>🌡️</span>
+                <h3 id="feelsLike">--°C</h3>
+                <p>Feels Like</p>
+            </div>
+
+        </div>
+
+        <!-- Five-Day Forecast -->
+        <div class="forecast-section">
+
+            <h3>5-Day Weather Forecast</h3>
+
+            <div id="forecastContainer" class="forecast-container"></div>
+
+        </div>
+
+        <!-- Farming Advice -->
+        <div class="farming-advice">
+
+            <h3>🌱 Farming Weather Advisory</h3>
+
+            <p id="farmingTip">
+                Weather-based guidance will appear here.
+            </p>
+
+        </div>
+
+        <p id="weatherUpdated" class="weather-updated"></p>
+
+    </div>
+
+    <p class="weather-credit">
+        Weather data provided by
+        <a href="https://open-meteo.com/"
+           target="_blank"
+           rel="noopener">
+            Open-Meteo
+        </a>
+    </p>
+   <!-- CROP DISEASE AWARENESS SECTION -->
+
+<section class="disease-section" id="disease">
+
+    <h2>Crop Disease Awareness</h2>
+
+    <p class="disease-description">
+        Learn about common crop diseases, their symptoms
+        and prevention methods.
+    </p>
+
+    <!-- Search and Crop Selection -->
+
+    <div class="disease-controls">
+
+        <input
+            type="text"
+            id="diseaseSearch"
+            placeholder="Search disease name..."
+        >
+
+        <select id="cropFilter">
+            <option value="all">All Crops</option>
+            <option value="rice">Rice</option>
+            <option value="cotton">Cotton</option>
+            <option value="groundnut">Groundnut</option>
+            <option value="maize">Maize</option>
+        </select>
+
+    </div>
+
+    <p id="diseaseStatus" role="status" aria-live="polite"></p>
+
+    <!-- Disease Information Cards -->
+
+    <div class="disease-container" id="diseaseContainer">
+
+        <!-- JavaScript will add disease cards here -->
+
+    </div>
+
+    <div class="disease-note">
+        <h3>Important Information</h3>
+
+        <p>
+            These descriptions are for educational awareness.
+            Similar symptoms may have different causes.
+            Consult your local agricultural officer or
+            agricultural university before taking treatment decisions.
+        </p>
+    </div>
+
+</section>
+
+</section>Explore Crop Recommendation
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>Our Services</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <span>🌾</span>
+                <h3>Crop Guide</h3>
+                <p>Explore crop information and cultivation basics.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>💧</span>
+                <h3>Water Management</h3>
+                <p>Learn about responsible water usage.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>🌿</span>
+                <h3>Crop Health</h3>
+                <p>Understand common crop diseases and prevention.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Crop Recommendation Section -->
+    <section class="recommend" id="recommend">
+
+        <h2>Smart Crop Recommendation</h2>
+
+        <p>
+            Enter your farming conditions to explore
+            suitable crop suggestions.
+        </p>
+
+<label for="location">Your District</label>
+
+<select id="location">
+    <option value="">Select District</option>
+    <option value="Erode">Erode</option>
+    <option value="Coimbatore">Coimbatore</option>
+    <option value="Salem">Salem</option>
+    <option value="Thanjavur">Thanjavur</option>
+    <option value="Madurai">Madurai</option>
+</select>
+
+        <div class="form-box">
+
+            <label for="soil">Select Soil Type</label>
+            <select id="soil">
+                <option value="">Choose soil</option>
+                <option value="loamy">Loamy Soil</option>
+                <option value="clay">Clay Soil</option>
+                <option value="sandy">Sandy Soil</option>
+                <option value="black">Black Soil</option>
+                <option value="red">Red Soil</option>
+            </select>
+
+            <label for="season">Select Season</label>
+            <select id="season">
+                <option value="">Choose season</option>
+                <option value="kharif">Kharif</option>
+                <option value="rabi">Rabi</option>
+                <option value="summer">Summer</option>
+            </select>
+
+            <label for="water">Water Availability</label>
+            <select id="water">
+                <option value="">Choose water availability</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+
+            <button id="recommendBtn">
+                Find Suitable Crops
+            </button>
+
+            <div id="result" aria-live="polite"></div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About Smart Farm</h2>
+
+        <p>
+            Smart Farm is a student-developed project designed
+            to make useful agricultural information more accessible.
+            Our goal is to support informed farming decisions
+            through simple technology.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Smart Farm | Student Project</p>
+        <p>Technology for a Better Farming Future 🌱</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

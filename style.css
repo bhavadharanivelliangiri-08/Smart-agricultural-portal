@@ -1,0 +1,615 @@
+
+/* Basic Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f8f2;
+    color: #243b2b;
+}
+
+/* Navigation */
+header {
+    background: #164d2b;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #b9ed9d;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 420px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background:
+      linear-gradient(90deg,
+      rgba(9, 48, 24, 0.9),
+      rgba(9, 48, 24, 0.25)),
+      url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600")
+      center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.tagline {
+    color: #b9ed9d;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+.hero p {
+    line-height: 1.7;
+}
+
+.main-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 22px;
+    background: #a5d67c;
+    color: #163d25;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* Common Sections */
+.features,
+.recommend,
+.about {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+h2 {
+    color: #164d2b;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+/* Feature Cards */
+.feature-container {
+    display: flex;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.feature-card {
+    flex: 1;
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.feature-card span {
+    font-size: 40px;
+}
+
+.feature-card h3 {
+    margin: 15px 0;
+    color: #24723d;
+}
+
+.feature-card p {
+    line-height: 1.6;
+}
+
+/* Recommendation Form */
+.recommend {
+    background: #e8f1e4;
+}
+
+.form-box {
+    background: white;
+    max-width: 500px;
+    margin: 30px auto 0;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: left;
+}
+
+.form-box label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+
+.form-box select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #b7c9b7;
+    border-radius: 6px;
+    background: white;
+    font-size: 15px;
+}
+
+.form-box button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    background: #24723d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-box button:hover {
+    background: #164d2b;
+}
+
+/* Results */
+#result {
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.crop-result {
+    background: #edf7e9;
+    padding: 15px;
+    margin-top: 12px;
+    border-left: 4px solid #24723d;
+    border-radius: 5px;
+}
+
+.crop-result h3 {
+    color: #164d2b;
+}
+
+.note {
+    color: #59685c;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* About */
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* Footer */
+footer {
+    background: #164d2b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .feature-container {
+        flex-direction: column;
+    }
+
+    .features,
+    .recommend,
+    .about {
+        padding: 45px 6%;
+    }
+}
+
+#languageBtn {
+    background: #a5d67c;
+    color: #164d2b;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#languageBtn:hover {
+    background: white;
+}
+
+/* WEATHER DASHBOARD */
+
+.weather-section {
+    padding: 65px 8%;
+    background: #f5f8f2;
+    text-align: center;
+}
+
+.weather-description {
+    margin-bottom: 25px;
+    color: #59685c;
+}
+
+.weather-search {
+    display: flex;
+    gap: 12px;
+    max-width: 600px;
+    margin: 25px auto;
+}
+
+.weather-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #b7c9b7;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.weather-search button {
+    background: #24723d;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 14px 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.weather-search button:hover {
+    background: #164d2b;
+}
+
+.weather-search button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#weatherStatus {
+    color: #315b3c;
+    margin: 15px;
+}
+
+.weather-display {
+    max-width: 850px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.current-weather {
+    background: linear-gradient(135deg, #164d2b, #39864c);
+    color: white;
+    padding: 30px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.location-name {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.current-weather h3 {
+    font-size: 48px;
+    margin: 12px 0;
+}
+
+.weather-icon {
+    font-size: 65px;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.weather-card {
+    background: white;
+    text-align: center;
+    padding: 22px 10px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.weather-card span {
+    font-size: 28px;
+}
+
+.weather-card h3 {
+    color: #24723d;
+    margin: 10px 0 5px;
+}
+
+.weather-card p {
+    color: #657267;
+    font-size: 13px;
+}
+
+.forecast-section {
+    margin-top: 30px;
+}
+
+.forecast-section h3 {
+    color: #164d2b;
+    margin-bottom: 18px;
+}
+
+.forecast-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.forecast-card {
+    background: white;
+    text-align: center;
+    padding: 17px 8px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.forecast-card .forecast-icon {
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.forecast-card h4 {
+    color: #24723d;
+}
+
+.forecast-card p {
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.farming-advice {
+    background: #e6f3df;
+    padding: 23px;
+    border-left: 5px solid #24723d;
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+.farming-advice h3 {
+    color: #164d2b;
+    margin-bottom: 12px;
+}
+
+.farming-advice p {
+    line-height: 1.7;
+}
+
+.weather-updated,
+.weather-credit {
+    font-size: 12px;
+    color: #657267;
+    margin-top: 18px;
+}
+
+.weather-credit a {
+    color: #24723d;
+}
+
+@media (max-width: 650px) {
+
+    .weather-search {
+        flex-direction: column;
+    }
+
+    .weather-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .forecast-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .current-weather h3 {
+        font-size: 38px;
+    }
+}
+#weatherLanguageBtn {
+    background: #176b38;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+}
+/* =================================
+   CROP DISEASE AWARENESS
+================================= */
+
+.disease-section {
+    padding: 60px 8%;
+    background: #f5faf5;
+    text-align: center;
+}
+
+.disease-section h2 {
+    color: #176b38;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.disease-description {
+    color: #555;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* SEARCH AND FILTER */
+
+.disease-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+.disease-controls input,
+.disease-controls select {
+    padding: 13px;
+    border: 1px solid #b5cdb9;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+.disease-controls input {
+    flex: 1;
+    min-width: 0;
+}
+
+.disease-controls select {
+    min-width: 150px;
+}
+
+/* DISEASE CARDS */
+
+.disease-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    max-width: 1000px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.disease-card {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid #e0eadf;
+    box-shadow: 0 4px 12px #0000000d;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.disease-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px #00000015;
+}
+
+.disease-card h3 {
+    color: #176b38;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.disease-crop {
+    display: inline-block;
+    background: #e1f3e5;
+    color: #176b38;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.disease-card h4 {
+    color: #333;
+    margin: 14px 0 6px;
+}
+
+.disease-card p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.disease-note {
+    max-width: 1000px;
+    margin: 30px auto 0;
+    padding: 22px;
+    background: #fff4dc;
+    border-left: 5px solid #d99b2b;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.disease-note h3 {
+    color: #805713;
+    margin-bottom: 10px;
+}
+
+.disease-note p {
+    color: #5e4b2b;
+    line-height: 1.7;
+}
+
+.no-disease {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    color: #666;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    .disease-section {
+        padding: 40px 5%;
+    }
+
+    .disease-controls {
+        flex-direction: column;
+    }
+
+    .disease-controls input,
+    .disease-controls select {
+        width: 100%;
+    }
+
+    .disease-container {
+        grid-template-columns: 1fr;
+    }
+}
