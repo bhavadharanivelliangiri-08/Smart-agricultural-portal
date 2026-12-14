@@ -22,6 +22,7 @@
     <a href="#recommend" data-en="Crop Guide" data-ta="பயிர் வழிகாட்டி">Crop Guide</a>
     <a href="#weather">Weather</a>
     <a href="#disease">Crop Diseases</a>
+    <a href="#market">Market Prices</a>
     <a href="#about" data-en="About" data-ta="எங்களைப் பற்றி">About</a>
     
     <button id="languageBtn" onclick="toggleLanguage()">
@@ -132,6 +133,37 @@
 
             <div id="forecastContainer" class="forecast-container">
             </div>
+        <!-- AGRICULTURE WEATHER INSIGHTS -->
+
+<div class="farm-weather-insights">
+
+    <h3>Farm Weather Insights</h3>
+
+    <div class="farm-insights-grid">
+
+        <div class="farm-insight-card">
+            <h4>☀️ UV Index</h4>
+            <p id="uvIndex">--</p>
+        </div>
+
+        <div class="farm-insight-card">
+            <h4>🌅 Sunrise</h4>
+            <p id="sunriseTime">--</p>
+        </div>
+
+        <div class="farm-insight-card">
+            <h4>🌇 Sunset</h4>
+            <p id="sunsetTime">--</p>
+        </div>
+
+        <div class="farm-insight-card">
+            <h4>💧 Reference ET₀</h4>
+            <p id="evapotranspiration">--</p>
+        </div>
+
+    </div>
+
+</div>    
 
         </div>
 
@@ -316,6 +348,49 @@
             agricultural university before taking treatment decisions.
         </p>
     </div>
+   <!-- MARKET PRICE TRACKER -->
+
+<section class="market-section" id="market">
+
+    <h2>Agriculture Market Price Tracker</h2>
+
+    <p>
+        Check and compare sample crop prices
+        to understand agricultural market trends.
+    </p>
+
+    <div class="market-controls">
+
+        <select id="marketCrop">
+            <option value="all">All Crops</option>
+            <option value="Rice">Rice</option>
+            <option value="Wheat">Wheat</option>
+            <option value="Groundnut">Groundnut</option>
+            <option value="Cotton">Cotton</option>
+            <option value="Maize">Maize</option>
+        </select>
+
+        <input
+            type="text"
+            id="marketSearch"
+            placeholder="Search market or crop..."
+        >
+
+        <button id="marketSearchBtn">
+            Search
+        </button>
+
+    </div>
+
+    <div id="marketResults"></div>
+
+    <p class="market-note">
+        Note: These are demonstration prices, not live
+        market rates. Check your local regulated market
+        for current prices.
+    </p>
+
+</section> 
 
 </section>
 

@@ -218,6 +218,51 @@ async function getCityCoordinates(city) {
     }
 
     const data = await response.json();
+   
+async function getCityCoordinates(city) {
+
+    const url =
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Unable to search for this location.");
+    }
+
+    const data = await response.json();
+
+    if (!data.results || data.results.length === 0) {
+        throw new Error("Location not found. Try another city name.");
+    }
+
+    return data.results[0];
+}
+
+
+document.getElementById("uvIndex").textContent =
+    daily.uv_index_max?.[0] ?? "--";
+
+document.getElementById("sunriseTime").textContent =
+    daily.sunrise?.[0]
+        ? new Date(daily.sunrise[0]).toLocaleTimeString(
+            "en-IN",
+            { hour: "2-digit", minute: "2-digit" }
+          )
+        : "--";
+
+document.getElementById("sunsetTime").textContent =
+    daily.sunset?.[0]
+        ? new Date(daily.sunset[0]).toLocaleTimeString(
+            "en-IN",
+            { hour: "2-digit", minute: "2-digit" }
+          )
+        : "--";
+
+document.getElementById("evapotranspiration").textContent =
+    daily.et0_fao_evapotranspiration?.[0] != null
+        ? daily.et0_fao_evapotranspiration[0] + " mm"
+        : "--"; 
 
     if (!data.results || data.results.length === 0) {
         throw new Error("Location not found. Try another city name.");
@@ -230,10 +275,10 @@ async function getCityCoordinates(city) {
 // Get weather information
 async function getWeather(latitude, longitude) {
 
-    const url =
-        `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=auto&forecast_days=5`;
+    const forecastUrl =
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,uv_index_max,sunrise,sunset,et0_fao_evapotranspiration&timezone=auto&forecast_days=5`;
 
-    const response = await fetch(url);
+    const response = await fetch(forecastUrl);
 
     if (!response.ok) {
         throw new Error("Unable to retrieve weather information.");
@@ -770,5 +815,151 @@ weatherLanguageBtn.addEventListener("click", function () {
     // 6. SHOW ALL DISEASES WHEN PAGE LOADS
 
     displayDiseases(diseases);
+
+})();
+// MARKET PRICE TRACKER
+
+(function () {
+
+    const marketData = [
+
+        {
+            crop: "Rice",
+            market: "Erode",
+            price: 2450,
+            unit: "quintal"
+        },
+
+        {
+            crop: "Wheat",
+            market: "Coimbatore",
+            price: 2600,
+            unit: "quintal"
+        },
+
+        {
+            crop: "Groundnut",
+            market: "Salem",
+            price: 5800,
+            unit: "quintal"
+        },
+
+        {
+            crop: "Cotton",
+            market: "Erode",
+            price: 7200,
+            unit: "quintal"
+        },
+
+        {
+            crop: "Maize",
+            market: "Coimbatore",
+            price: 2200,
+            unit: "quintal"
+        },
+
+        {
+            crop: "Rice",
+            market: "Salem",
+            price: 2500,
+            unit: "quintal"
+        }
+
+    ];
+
+    const cropSelect =
+        document.getElementById("marketCrop");
+
+    const searchInput =
+        document.getElementById("marketSearch");
+
+    const searchButton =
+        document.getElementById("marketSearchBtn");
+
+    const results =
+        document.getElementById("marketResults");
+
+    if (!cropSelect || !searchInput ||
+        !searchButton || !results) {
+        return;
+    }
+
+    results.className = "market-results";
+
+    function displayMarketPrices() {
+
+        const selectedCrop = cropSelect.value;
+
+        const searchText =
+            searchInput.value.toLowerCase().trim();
+
+        const filteredData = marketData.filter(item => {
+
+            const cropMatch =
+                selectedCrop === "all" ||
+                item.crop === selectedCrop;
+
+            const searchMatch =
+                item.crop.toLowerCase().includes(searchText) ||
+                item.market.toLowerCase().includes(searchText);
+
+            return cropMatch && searchMatch;
+
+        });
+
+        results.replaceChildren();
+
+        if (filteredData.length === 0) {
+
+            const message = document.createElement("p");
+            message.className = "market-empty";
+            message.textContent = "No matching market found.";
+
+            results.appendChild(message);
+            return;
+        }
+
+        filteredData.forEach(item => {
+
+            const card = document.createElement("div");
+            card.className = "market-card";
+
+            const cropName = document.createElement("h3");
+            cropName.textContent = item.crop;
+
+            const marketName = document.createElement("p");
+            marketName.textContent = "Market: " + item.market;
+
+            const price = document.createElement("p");
+            price.className = "market-price";
+            price.textContent =
+                "₹" + item.price + " / " + item.unit;
+
+            card.appendChild(cropName);
+            card.appendChild(marketName);
+            card.appendChild(price);
+
+            results.appendChild(card);
+
+        });
+
+    }
+
+    searchButton.addEventListener(
+        "click",
+        displayMarketPrices
+    );
+
+    cropSelect.addEventListener(
+        "change",
+        displayMarketPrices
+    );
+
+    searchInput.addEventListener(
+        "input",
+        displayMarketPrices
+    );
+
+    displayMarketPrices();
 
 })();
